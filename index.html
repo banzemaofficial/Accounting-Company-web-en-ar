@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الحسابات والضرائب | Al-Muhasib & Co.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #3B82F6;
+    --primary-dark: #1D4ED8;
+    --primary-light: #93C5FD;
+    --gold: #D97706;
+    --gold-light: #FDE68A;
+    --surface: #FFFFFF;
+    --surface-2: #F8FAFC;
+    --surface-3: #F1F5F9;
+    --border: #E2E8F0;
+    --text: #111827;
+    --text-secondary: #6B7280;
+    --text-muted: #9CA3AF;
+    --success: #16A34A;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow: 0 4px 16px rgba(0,0,0,0.08);
+    --shadow-lg: 0 20px 48px rgba(0,0,0,0.12);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-lg: 24px;
+    --nav-h: 72px;
+    --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+  [data-theme="dark"] {
+    --surface: #0F172A;
+    --surface-2: #1E293B;
+    --surface-3: #334155;
+    --border: #334155;
+    --text: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow: 0 4px 16px rgba(0,0,0,0.4);
+    --shadow-lg: 0 20px 48px rgba(0,0,0,0.5);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Cairo', 'Inter', sans-serif;
+    background: var(--surface);
+    color: var(--text);
+    transition: var(--transition);
+    overflow-x: hidden;
+  }
+  [data-lang="en"] body, [data-lang="en"] * { font-family: 'Inter', sans-serif; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    height: var(--nav-h);
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center;
+    transition: var(--transition);
+  }
+  [data-theme="dark"] nav { background: rgba(15,23,42,0.85); }
+  .nav-inner {
+    width: 100%; max-width: 1200px; margin: 0 auto;
+    padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 800; color: white;
+    box-shadow: 0 4px 12px rgba(59,130,246,0.4);
+  }
+  .logo-text { display: flex; flex-direction: column; line-height: 1; }
+  .logo-text .name { font-size: 16px; font-weight: 700; color: var(--text); }
+  .logo-text .sub { font-size: 11px; font-weight: 400; color: var(--text-secondary); margin-top: 1px; }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 4px;
+    list-style: none;
+  }
+  .nav-links a {
+    padding: 8px 16px; border-radius: 8px;
+    font-size: 14px; font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: var(--transition);
+    cursor: pointer;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--primary); background: rgba(59,130,246,0.08); }
+
+  .nav-actions { display: flex; align-items: center; gap: 8px; }
+  .btn-ghost {
+    padding: 8px 14px; border-radius: 8px;
+    font-size: 13px; font-weight: 500;
+    border: 1px solid var(--border);
+    background: transparent; color: var(--text);
+    cursor: pointer; transition: var(--transition);
+  }
+  .btn-ghost:hover { background: var(--surface-2); }
+  .btn-primary {
+    padding: 8px 18px; border-radius: 8px;
+    font-size: 13px; font-weight: 600;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white; border: none;
+    cursor: pointer; transition: var(--transition);
+    box-shadow: 0 2px 8px rgba(59,130,246,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(59,130,246,0.45); }
+
+  .theme-toggle {
+    width: 38px; height: 38px; border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 17px; transition: var(--transition);
+  }
+  .theme-toggle:hover { background: var(--surface-3); }
+
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; padding: 8px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface-2);
+  }
+  .hamburger span { width: 20px; height: 2px; background: var(--text); border-radius: 2px; transition: var(--transition); }
+
+  /* ── MOBILE MENU ── */
+  .mobile-menu {
+    display: none; position: fixed; top: var(--nav-h); left: 0; right: 0;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 16px 24px; z-index: 999;
+    box-shadow: var(--shadow-lg);
+  }
+  .mobile-menu.open { display: block; }
+  .mobile-menu ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .mobile-menu a {
+    display: block; padding: 12px 16px; border-radius: 10px;
+    color: var(--text); text-decoration: none; font-weight: 500; font-size: 15px;
+    transition: var(--transition); cursor: pointer;
+  }
+  .mobile-menu a:hover { background: var(--surface-2); color: var(--primary); }
+  .mobile-menu .mobile-actions { margin-top: 12px; display: flex; gap: 8px; }
+
+  /* ── PAGES ── */
+  .page { display: none; }
+  .page.active { display: block; }
+  main { padding-top: var(--nav-h); min-height: 100vh; }
+
+  /* ── SECTION BASE ── */
+  .section { padding: 80px 24px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 100px;
+    background: rgba(59,130,246,0.1); color: var(--primary);
+    font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+  .section-title {
+    font-size: clamp(28px, 5vw, 48px); font-weight: 800;
+    line-height: 1.2; color: var(--text); margin-bottom: 16px;
+  }
+  .section-desc { font-size: 18px; color: var(--text-secondary); line-height: 1.7; max-width: 600px; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: calc(100vh - var(--nav-h));
+    display: flex; align-items: center;
+    background: var(--surface);
+    position: relative; overflow: hidden;
+    padding: 60px 24px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(59,130,246,0.08) 0%, transparent 65%),
+                radial-gradient(ellipse at 20% 80%, rgba(217,119,6,0.06) 0%, transparent 55%);
+  }
+  [data-theme="dark"] .hero-bg {
+    background: radial-gradient(ellipse at 70% 50%, rgba(59,130,246,0.15) 0%, transparent 65%),
+                radial-gradient(ellipse at 20% 80%, rgba(217,119,6,0.1) 0%, transparent 55%);
+  }
+  .hero-grid { position: absolute; inset: 0; opacity: 0.03; background-image: linear-gradient(var(--text) 1px, transparent 1px), linear-gradient(90deg, var(--text) 1px, transparent 1px); background-size: 60px 60px; }
+  .hero-inner { max-width: 1200px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 16px; border-radius: 100px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    font-size: 13px; font-weight: 500; color: var(--text-secondary);
+    margin-bottom: 24px;
+  }
+  .hero-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 8px var(--success); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  .hero-title {
+    font-size: clamp(36px, 5.5vw, 64px);
+    font-weight: 900; line-height: 1.1;
+    color: var(--text); margin-bottom: 20px;
+  }
+  .hero-title .accent { color: var(--primary); }
+  .hero-desc { font-size: 18px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 36px; }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-large {
+    padding: 14px 28px; border-radius: 12px;
+    font-size: 15px; font-weight: 600;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    transition: var(--transition); cursor: pointer;
+  }
+  .btn-large.primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white; border: none;
+    box-shadow: 0 4px 16px rgba(59,130,246,0.4);
+  }
+  .btn-large.primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(59,130,246,0.5); }
+  .btn-large.secondary {
+    background: var(--surface-2); border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .btn-large.secondary:hover { background: var(--surface-3); }
+  .hero-stats { display: flex; gap: 32px; margin-top: 48px; }
+  .hero-stat { display: flex; flex-direction: column; }
+  .hero-stat .num { font-size: 32px; font-weight: 800; color: var(--text); }
+  .hero-stat .label { font-size: 13px; color: var(--text-secondary); font-weight: 400; }
+  .hero-stat .num .plus { color: var(--primary); }
+
+  /* HERO VISUAL */
+  .hero-visual { position: relative; }
+  .hero-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 28px;
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(10px);
+  }
+  .hero-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .hero-card-title { font-size: 14px; font-weight: 600; color: var(--text); }
+  .badge-green { padding: 4px 10px; border-radius: 100px; background: rgba(22,163,74,0.12); color: var(--success); font-size: 12px; font-weight: 600; }
+  .mini-chart { display: flex; align-items: flex-end; gap: 6px; height: 60px; margin-bottom: 16px; }
+  .bar { flex: 1; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, var(--primary), rgba(59,130,246,0.4)); opacity: 0.7; transition: var(--transition); }
+  .bar.active { opacity: 1; }
+  .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .stat-row:last-child { border-bottom: none; }
+  .stat-row .key { font-size: 13px; color: var(--text-secondary); }
+  .stat-row .val { font-size: 14px; font-weight: 600; color: var(--text); }
+  .stat-row .val.up { color: var(--success); }
+  .float-badge {
+    position: absolute; bottom: -16px; right: -20px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px 18px;
+    box-shadow: var(--shadow-lg);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .float-badge .icon { font-size: 24px; }
+  .float-badge .info .num { font-size: 18px; font-weight: 700; color: var(--text); }
+  .float-badge .info .lbl { font-size: 11px; color: var(--text-secondary); }
+  .float-badge2 {
+    position: absolute; top: -16px; left: -20px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-radius: var(--radius); padding: 12px 16px;
+    box-shadow: 0 8px 24px rgba(59,130,246,0.4);
+    color: white;
+  }
+  .float-badge2 .num { font-size: 22px; font-weight: 800; }
+  .float-badge2 .lbl { font-size: 11px; opacity: 0.8; }
+
+  /* ── SERVICES ── */
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+  .service-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px;
+    transition: var(--transition); position: relative; overflow: hidden;
+    cursor: pointer;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--gold));
+    transform: scaleX(0); transition: var(--transition); transform-origin: right;
+  }
+  [dir="ltr"] .service-card::before { transform-origin: left; }
+  .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(59,130,246,0.3); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 20px;
+  }
+  .service-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+  .service-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+  .service-card .arrow { margin-top: 20px; font-size: 13px; font-weight: 600; color: var(--primary); display: flex; align-items: center; gap: 4px; }
+
+  /* ── ABOUT ── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .about-features { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+  .feature-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 16px; border-radius: var(--radius-sm);
+    background: var(--surface-2); border: 1px solid var(--border);
+    transition: var(--transition);
+  }
+  .feature-item:hover { border-color: rgba(59,130,246,0.3); }
+  .feature-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+  .feature-text h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .feature-text p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+  .about-visual { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .about-stat-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px; text-align: center;
+    transition: var(--transition);
+  }
+  .about-stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .about-stat-card.featured {
+    grid-column: span 2;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-color: transparent; color: white;
+  }
+  .about-stat-card .big-num { font-size: 40px; font-weight: 900; line-height: 1; }
+  .about-stat-card.featured .big-num { color: white; }
+  .about-stat-card .big-num .unit { font-size: 22px; color: var(--primary); }
+  .about-stat-card.featured .big-num .unit { color: rgba(255,255,255,0.7); }
+  .about-stat-card .desc { font-size: 13px; color: var(--text-secondary); margin-top: 6px; font-weight: 500; }
+  .about-stat-card.featured .desc { color: rgba(255,255,255,0.8); }
+
+  /* ── TEAM ── */
+  .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 48px; }
+  .team-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden; transition: var(--transition);
+    text-align: center;
+  }
+  .team-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .team-avatar {
+    width: 100%; aspect-ratio: 1;
+    background: linear-gradient(135deg, var(--primary), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px; color: white;
+  }
+  .team-info { padding: 20px 16px; }
+  .team-info h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .team-info p { font-size: 12px; color: var(--text-secondary); margin-bottom: 12px; }
+  .team-badge { display: inline-block; padding: 4px 10px; border-radius: 100px; background: rgba(59,130,246,0.1); color: var(--primary); font-size: 11px; font-weight: 600; }
+
+  /* ── WHY US / FEATURES ── */
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-top: 60px; }
+  .why-items { display: flex; flex-direction: column; gap: 4px; }
+  .why-item {
+    padding: 20px; border-radius: var(--radius);
+    border: 1px solid transparent; cursor: pointer;
+    transition: var(--transition);
+  }
+  .why-item:hover, .why-item.active {
+    background: var(--surface-2); border-color: var(--border);
+  }
+  .why-item.active { border-color: rgba(59,130,246,0.3); }
+  .why-item-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .why-item-icon { font-size: 22px; }
+  .why-item h4 { font-size: 16px; font-weight: 700; }
+  .why-item p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; padding-right: 34px; }
+  [dir="ltr"] .why-item p { padding-right: 0; padding-left: 34px; }
+  .why-visual {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 32px;
+    box-shadow: var(--shadow);
+  }
+  .process-steps { display: flex; flex-direction: column; gap: 0; }
+  .process-step { display: flex; gap: 16px; align-items: flex-start; padding: 16px 0; position: relative; }
+  .process-step:not(:last-child)::after { content: ''; position: absolute; right: 19px; top: 48px; bottom: 0; width: 2px; background: var(--border); }
+  [dir="ltr"] .process-step:not(:last-child)::after { right: auto; left: 19px; }
+  .step-num { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 12px rgba(59,130,246,0.3); }
+  .step-content h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .step-content p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+  .testimonial-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px; transition: var(--transition);
+  }
+  .testimonial-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+  .stars { color: #F59E0B; font-size: 14px; margin-bottom: 14px; letter-spacing: 2px; }
+  .testimonial-text { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--gold)); display: flex; align-items: center; justify-content: center; color: white; font-size: 16px; font-weight: 700; flex-shrink: 0; }
+  .author-info h4 { font-size: 14px; font-weight: 700; }
+  .author-info p { font-size: 12px; color: var(--text-secondary); }
+
+  /* ── PRICING ── */
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+  .pricing-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 32px; position: relative;
+    transition: var(--transition);
+  }
+  .pricing-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .pricing-card.featured {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-color: transparent; color: white;
+  }
+  .popular-badge {
+    position: absolute; top: -12px; right: 50%; transform: translateX(50%);
+    padding: 4px 16px; border-radius: 100px;
+    background: var(--gold); color: white;
+    font-size: 11px; font-weight: 700;
+  }
+  .pricing-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .pricing-card .price { font-size: 40px; font-weight: 900; line-height: 1; margin: 16px 0 4px; }
+  .pricing-card .price span { font-size: 16px; font-weight: 400; }
+  .pricing-card .period { font-size: 13px; color: var(--text-secondary); margin-bottom: 24px; }
+  .pricing-card.featured .period { color: rgba(255,255,255,0.7); }
+  .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+  .pricing-features li { font-size: 14px; display: flex; align-items: center; gap: 10px; }
+  .pricing-features li .check { color: var(--success); font-size: 16px; }
+  .pricing-card.featured .pricing-features li .check { color: rgba(255,255,255,0.9); }
+  .btn-pricing {
+    width: 100%; padding: 13px; border-radius: 10px;
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    transition: var(--transition); border: none;
+  }
+  .btn-pricing.light { background: rgba(255,255,255,0.2); color: white; }
+  .btn-pricing.light:hover { background: rgba(255,255,255,0.3); }
+  .btn-pricing.dark { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; box-shadow: 0 4px 12px rgba(59,130,246,0.35); }
+  .btn-pricing.dark:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(59,130,246,0.45); }
+
+  /* ── CONTACT ── */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; margin-top: 48px; align-items: start; }
+  .contact-info { display: flex; flex-direction: column; gap: 20px; }
+  .contact-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 20px; border-radius: var(--radius);
+    background: var(--surface-2); border: 1px solid var(--border);
+    transition: var(--transition);
+  }
+  .contact-item:hover { border-color: rgba(59,130,246,0.3); }
+  .contact-item-icon { font-size: 24px; flex-shrink: 0; }
+  .contact-item h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .contact-item p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+  .contact-form {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 32px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  .form-group label { font-size: 13px; font-weight: 600; color: var(--text); }
+  .form-group input, .form-group textarea, .form-group select {
+    padding: 12px 16px; border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface); color: var(--text);
+    font-size: 14px; transition: var(--transition);
+    outline: none; font-family: inherit;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+  }
+  .form-group textarea { height: 110px; resize: none; }
+  .btn-submit {
+    width: 100%; padding: 14px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white; border: none; font-size: 15px; font-weight: 600;
+    cursor: pointer; transition: var(--transition);
+    box-shadow: 0 4px 12px rgba(59,130,246,0.35);
+  }
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(59,130,246,0.45); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--surface-2); border-top: 1px solid var(--border);
+    padding: 60px 24px 32px;
+  }
+  .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  .footer-brand p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-top: 14px; max-width: 260px; }
+  .footer-social { display: flex; gap: 8px; margin-top: 20px; }
+  .social-btn { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 16px; color: var(--text-secondary); text-decoration: none; transition: var(--transition); }
+  .social-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+  .footer-col h4 { font-size: 13px; font-weight: 700; color: var(--text); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 16px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col a { font-size: 14px; color: var(--text-secondary); text-decoration: none; transition: var(--transition); cursor: pointer; }
+  .footer-col a:hover { color: var(--primary); }
+  .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-bottom p { font-size: 13px; color: var(--text-secondary); }
+
+  /* ── HERO SECTION ALT ── */
+  .page-hero {
+    padding: 60px 24px 40px;
+    background: linear-gradient(135deg, var(--surface-2), var(--surface));
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+  .page-hero h1 { font-size: clamp(28px, 5vw, 48px); font-weight: 800; margin-bottom: 12px; }
+  .page-hero p { font-size: 17px; color: var(--text-secondary); max-width: 500px; margin: 0 auto; line-height: 1.7; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-visual { order: -1; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+    .pricing-grid { grid-template-columns: 1fr; max-width: 400px; margin-left: auto; margin-right: auto; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .btn-primary { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 20px; flex-wrap: wrap; }
+    .about-visual { grid-template-columns: 1fr 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+
+  /* ── ALERT TOAST ── */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px;
+    background: var(--success); color: white;
+    padding: 14px 20px; border-radius: var(--radius);
+    font-size: 14px; font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(80px); opacity: 0;
+    transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    z-index: 9999;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* smooth scroll offset */
+  .section-anchor { scroll-margin-top: 90px; }
+
+  /* CTA BANNER */
+  .cta-section {
+    padding: 80px 24px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    text-align: center;
+  }
+  .cta-section h2 { font-size: clamp(24px, 4vw, 40px); font-weight: 800; color: white; margin-bottom: 12px; }
+  .cta-section p { font-size: 17px; color: rgba(255,255,255,0.8); margin-bottom: 32px; }
+  .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-white { padding: 14px 28px; border-radius: 12px; font-size: 15px; font-weight: 600; background: white; color: var(--primary); border: none; cursor: pointer; transition: var(--transition); box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+  .btn-outline-white { padding: 14px 28px; border-radius: 12px; font-size: 15px; font-weight: 600; background: transparent; color: white; border: 2px solid rgba(255,255,255,0.5); cursor: pointer; transition: var(--transition); }
+  .btn-outline-white:hover { border-color: white; background: rgba(255,255,255,0.1); }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="logo" onclick="showPage('home')">
+      <div class="logo-icon">م</div>
+      <div class="logo-text">
+        <span class="name" id="logo-name">المحاسب وشركاه</span>
+        <span class="sub" id="logo-sub">مكتب محاسبة وضرائب</span>
+      </div>
+    </a>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a onclick="showPage('home')" id="nav-home" class="active">الرئيسية</a></li>
+      <li><a onclick="showPage('services')" id="nav-services">الخدمات</a></li>
+      <li><a onclick="showPage('about')" id="nav-about">من نحن</a></li>
+      <li><a onclick="showPage('pricing')" id="nav-pricing">الأسعار</a></li>
+      <li><a onclick="showPage('contact')" id="nav-contact">تواصل معنا</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="btn-ghost" onclick="toggleLang()" id="lang-btn">EN</button>
+      <button class="theme-toggle" onclick="toggleTheme()" id="theme-btn">🌙</button>
+      <button class="btn-primary" onclick="showPage('contact')" id="nav-cta">استشارة مجانية</button>
+      <button class="hamburger" onclick="toggleMobile()" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <ul>
+    <li><a onclick="showPage('home');closeMobile()">🏠 <span id="m-home">الرئيسية</span></a></li>
+    <li><a onclick="showPage('services');closeMobile()">📋 <span id="m-services">الخدمات</span></a></li>
+    <li><a onclick="showPage('about');closeMobile()">👥 <span id="m-about">من نحن</span></a></li>
+    <li><a onclick="showPage('pricing');closeMobile()">💰 <span id="m-pricing">الأسعار</span></a></li>
+    <li><a onclick="showPage('contact');closeMobile()">📞 <span id="m-contact">تواصل معنا</span></a></li>
+  </ul>
+  <div class="mobile-actions">
+    <button class="btn-large primary" onclick="showPage('contact');closeMobile()" id="m-cta">استشارة مجانية</button>
+  </div>
+</div>
+
+<main>
+
+<!-- ══════════ HOME PAGE ══════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-inner container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          <span id="hero-badge-text">خبرة تمتد لأكثر من 20 عامًا في المنطقة</span>
+        </div>
+        <h1 class="hero-title" id="hero-title">
+          خدمات محاسبية <span class="accent">موثوقة</span><br>لنجاح أعمالك
+        </h1>
+        <p class="hero-desc" id="hero-desc">نقدم حلولاً متكاملة في المحاسبة والضرائب وتأسيس الشركات. نضمن الامتثال الضريبي الكامل وتحقيق أفضل النتائج المالية لعملائنا.</p>
+        <div class="hero-ctas">
+          <button class="btn-large primary" onclick="showPage('contact')" id="hero-cta1">🚀 احصل على استشارة مجانية</button>
+          <button class="btn-large secondary" onclick="showPage('services')" id="hero-cta2">← اكتشف خدماتنا</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="num"><span class="plus">+</span>850</span>
+            <span class="label" id="stat1-label">عميل راضٍ</span>
+          </div>
+          <div class="hero-stat">
+            <span class="num"><span class="plus">+</span>20</span>
+            <span class="label" id="stat2-label">سنة خبرة</span>
+          </div>
+          <div class="hero-stat">
+            <span class="num">98<span class="plus">%</span></span>
+            <span class="label" id="stat3-label">نسبة الامتثال</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="float-badge2">
+          <div class="num" id="float1-num">98%</div>
+          <div class="lbl" id="float1-lbl">نسبة رضا العملاء</div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <span class="hero-card-title" id="card-title">الأداء المالي 2024</span>
+            <span class="badge-green" id="card-badge">↑ 24%</span>
+          </div>
+          <div class="mini-chart">
+            <div class="bar" style="height:35%"></div>
+            <div class="bar" style="height:50%"></div>
+            <div class="bar" style="height:42%"></div>
+            <div class="bar" style="height:65%"></div>
+            <div class="bar" style="height:58%"></div>
+            <div class="bar" style="height:80%"></div>
+            <div class="bar active" style="height:95%"></div>
+          </div>
+          <div class="stat-row"><span class="key" id="sr1">الإيرادات</span><span class="val up">2.4M EGP</span></div>
+          <div class="stat-row"><span class="key" id="sr2">التوفير الضريبي</span><span class="val up">+380K</span></div>
+          <div class="stat-row"><span class="key" id="sr3">معدل الامتثال</span><span class="val">98.5%</span></div>
+        </div>
+        <div class="float-badge">
+          <span class="icon">🏆</span>
+          <div class="info">
+            <div class="num" id="float2-num">+850</div>
+            <div class="lbl" id="float2-lbl">عميل نشط</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES PREVIEW -->
+  <section class="section" style="background: var(--surface-2); border-top: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-label">⚡ <span id="sl-services">خدماتنا</span></div>
+      <h2 class="section-title" id="services-title-home">حلول متكاملة لكل احتياجاتك</h2>
+      <p class="section-desc" id="services-desc-home">نقدم طيفاً واسعاً من الخدمات المالية والضريبية المصممة لتلبية متطلبات الشركات بمختلف أحجامها.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon" style="background: rgba(59,130,246,0.12);">📊</div>
+          <h3 id="s1h">المحاسبة العامة</h3>
+          <p id="s1p">إعداد الدفاتر المحاسبية والقوائم المالية الدورية وفق المعايير الدولية IFRS وضمان دقة البيانات.</p>
+          <div class="arrow" id="s1a">اعرف أكثر →</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background: rgba(217,119,6,0.12);">🧾</div>
+          <h3 id="s2h">الإقرارات الضريبية</h3>
+          <p id="s2p">تقديم الإقرارات الضريبية في المواعيد المحددة وتحقيق أعلى توفير ضريبي مشروع لعملائنا.</p>
+          <div class="arrow" id="s2a">اعرف أكثر →</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background: rgba(22,163,74,0.12);">🏢</div>
+          <h3 id="s3h">تأسيس الشركات</h3>
+          <p id="s3p">متابعة جميع إجراءات تأسيس الشركات والسجل التجاري والتراخيص اللازمة بسرعة وكفاءة.</p>
+          <div class="arrow" id="s3a">اعرف أكثر →</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background: rgba(139,92,246,0.12);">💼</div>
+          <h3 id="s4h">التدقيق والمراجعة</h3>
+          <p id="s4p">مراجعة شاملة للحسابات والعمليات المالية لضمان الدقة والامتثال للمعايير المحاسبية.</p>
+          <div class="arrow" id="s4a">اعرف أكثر →</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background: rgba(239,68,68,0.12);">📈</div>
+          <h3 id="s5h">الاستشارات المالية</h3>
+          <p id="s5p">تقديم استشارات استراتيجية لتحسين الأداء المالي وزيادة الربحية واتخاذ قرارات مدروسة.</p>
+          <div class="arrow" id="s5a">اعرف أكثر →</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background: rgba(20,184,166,0.12);">🌐</div>
+          <h3 id="s6h">ضريبة القيمة المضافة</h3>
+          <p id="s6p">تسجيل وتقديم إقرارات ضريبة القيمة المضافة وحل النزاعات الضريبية مع مصلحة الضرائب.</p>
+          <div class="arrow" id="s6a">اعرف أكثر →</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section">
+    <div class="container">
+      <div class="section-label">⭐ <span id="sl-why">لماذا نحن</span></div>
+      <h2 class="section-title" id="why-title">ما يميزنا عن غيرنا</h2>
+      <div class="why-grid">
+        <div class="why-items">
+          <div class="why-item active" onclick="this.parentElement.querySelectorAll('.why-item').forEach(e=>e.classList.remove('active'));this.classList.add('active')">
+            <div class="why-item-header">
+              <span class="why-item-icon">🔒</span>
+              <h4 id="w1h">سرية تامة وأمان كامل</h4>
+            </div>
+            <p id="w1p">نلتزم بأعلى معايير السرية في التعامل مع بيانات عملائنا المالية والضريبية بموجب اتفاقيات قانونية صارمة.</p>
+          </div>
+          <div class="why-item" onclick="this.parentElement.querySelectorAll('.why-item').forEach(e=>e.classList.remove('active'));this.classList.add('active')">
+            <div class="why-item-header">
+              <span class="why-item-icon">⚡</span>
+              <h4 id="w2h">سرعة في الإنجاز</h4>
+            </div>
+            <p id="w2p">نلتزم بالمواعيد المحددة مع ضمان الجودة والدقة في كل مرحلة من مراحل العمل دون تأخير.</p>
+          </div>
+          <div class="why-item" onclick="this.parentElement.querySelectorAll('.why-item').forEach(e=>e.classList.remove('active'));this.classList.add('active')">
+            <div class="why-item-header">
+              <span class="why-item-icon">🎓</span>
+              <h4 id="w3h">فريق متخصص ومعتمد</h4>
+            </div>
+            <p id="w3p">فريقنا مكوّن من محاسبين معتمدين CPA وCMA وخبراء ضرائب بخبرات تمتد لعقود في السوق المصري والعربي.</p>
+          </div>
+          <div class="why-item" onclick="this.parentElement.querySelectorAll('.why-item').forEach(e=>e.classList.remove('active'));this.classList.add('active')">
+            <div class="why-item-header">
+              <span class="why-item-icon">📱</span>
+              <h4 id="w4h">خدمة 24/7 وتقارير لحظية</h4>
+            </div>
+            <p id="w4p">نوفر بوابة إلكترونية لعملائنا للاطلاع على تقاريرهم المالية في أي وقت مع دعم مباشر على مدار الساعة.</p>
+          </div>
+        </div>
+        <div class="why-visual">
+          <h3 style="font-size:17px;font-weight:700;margin-bottom:24px" id="process-title">خطوات العمل معنا</h3>
+          <div class="process-steps">
+            <div class="process-step">
+              <div class="step-num">١</div>
+              <div class="step-content"><h4 id="p1h">استشارة مجانية</h4><p id="p1p">نبدأ بتحليل وضعك المالي والضريبي ووضع خطة عمل مخصصة.</p></div>
+            </div>
+            <div class="process-step">
+              <div class="step-num">٢</div>
+              <div class="step-content"><h4 id="p2h">جمع المستندات</h4><p id="p2p">نتابع معك جمع كل الوثائق والبيانات المطلوبة بسهولة تامة.</p></div>
+            </div>
+            <div class="process-step">
+              <div class="step-num">٣</div>
+              <div class="step-content"><h4 id="p3h">المعالجة والمراجعة</h4><p id="p3p">يقوم فريقنا بمعالجة البيانات ومراجعتها بدقة عالية قبل الإرسال.</p></div>
+            </div>
+            <div class="process-step">
+              <div class="step-num">٤</div>
+              <div class="step-content"><h4 id="p4h">التسليم والمتابعة</h4><p id="p4p">نُقدم التقارير ونتابع معك أي استفسارات أو تعديلات لاحقة.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section" style="background: var(--surface-2); border-top: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-label">💬 <span id="sl-test">آراء العملاء</span></div>
+      <h2 class="section-title" id="test-title">ماذا يقول عملاؤنا</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text" id="t1">"خدمة احترافية من الدرجة الأولى. وفّر لنا المكتب أكثر من 200 ألف جنيه كتوفير ضريبي مشروع خلال العام الأول فقط. أنصح بهم بشدة لأي شركة جادة."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">م</div>
+            <div class="author-info"><h4 id="t1n">م. محمد السعيد</h4><p id="t1r">مدير عام - شركة الإبداع للبناء</p></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text" id="t2">"تعاملت مع مكاتب كثيرة قبلهم، لكن هذا المكتب يتميز بالالتزام بالمواعيد والشفافية الكاملة. فريق محترف وردود سريعة على كل استفساراتي."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">ن</div>
+            <div class="author-info"><h4 id="t2n">أ. نورا الرشيد</h4><p id="t2r">مالكة - سلسلة مطاعم نورا</p></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text" id="t3">"ساعدونا في تأسيس شركتنا من الصفر ومتابعة جميع الإجراءات الضريبية. أصبحنا في راحة تامة بشأن الملف الضريبي بعد أن كان هاجساً كبيراً."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">أ</div>
+            <div class="author-info"><h4 id="t3n">أ. أحمد كمال</h4><p id="t3r">CEO - شركة تقنية ناشئة</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-section">
+    <div class="container" style="position:relative;z-index:1">
+      <h2 id="cta-title">جاهز لتحسين وضعك المالي؟</h2>
+      <p id="cta-desc">تواصل معنا اليوم للحصول على استشارة مجانية مع أحد خبرائنا المعتمدين</p>
+      <div class="cta-btns">
+        <button class="btn-white" onclick="showPage('contact')" id="cta-btn1">تواصل الآن</button>
+        <button class="btn-outline-white" onclick="showPage('services')" id="cta-btn2">عرض الخدمات</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ══════════ SERVICES PAGE ══════════ -->
+<div class="page" id="page-services">
+  <div class="page-hero">
+    <div class="section-label">⚡ <span id="sp-sl">خدماتنا</span></div>
+    <h1 id="sp-title">خدماتنا المتخصصة</h1>
+    <p id="sp-desc">حلول مالية وضريبية متكاملة لكل مرحلة من مراحل نمو أعمالك</p>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon" style="background: rgba(59,130,246,0.12);">📊</div>
+          <h3 id="ss1h">المحاسبة العامة والإفصاح</h3>
+          <p id="ss1p">إعداد دفاتر اليومية والأستاذ العام وقوائم الدخل والمركز المالي وفق معايير IFRS. تقارير شهرية وربع سنوية وسنوية مفصّلة.</p>
+          <div class="arrow" style="margin-top:16px">→</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background: rgba(217,119,6,0.12);">🧾</div>
+          <h3 id="ss2h">ضريبة الدخل والإقرارات</h3>
+          <p id="ss2p">تقديم الإقرارات السنوية لضريبة الدخل على الشركات والأفراد. تحقيق التوفير الضريبي الأمثل ضمن الإطار القانوني.</p>
+          <div class="arrow" style="margin-top:16px">→</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background: rgba(20,184,166,0.12);">🌐</div>
+          <h3 id="ss3h">ضريبة القيمة المضافة</h3>
+          <p id="ss3p">تسجيل المنشآت في منظومة الفاتورة الإلكترونية. إعداد وتقديم الإقرارات الدورية والتسويات الضريبية.</p>
+          <div class="arrow" style="margin-top:16px">→</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background: rgba(22,163,74,0.12);">🏢</div>
+          <h3 id="ss4h">تأسيس الشركات والسجل التجاري</h3>
+          <p id="ss4p">متابعة إجراءات تأسيس جميع أنواع الشركات، الحصول على السجل التجاري، الكود الضريبي، وكل التراخيص اللازمة.</p>
+          <div class="arrow" style="margin-top:16px">→</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background: rgba(139,92,246,0.12);">💼</div>
+          <h3 id="ss5h">التدقيق والمراجعة الخارجية</h3>
+          <p id="ss5p">مراجعة مستقلة للقوائم المالية وفق معايير التدقيق الدولية. تقارير المدقق الخارجي للبنوك والجهات الرسمية.</p>
+          <div class="arrow" style="margin-top:16px">→</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background: rgba(239,68,68,0.12);">📈</div>
+          <h3 id="ss6h">الاستشارات المالية والتخطيط</h3>
+          <p id="ss6p">دراسات الجدوى الاقتصادية، التخطيط المالي الاستراتيجي، إعادة الهيكلة المالية، وتحليل الأداء المالي.</p>
+          <div class="arrow" style="margin-top:16px">→</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background: rgba(245,158,11,0.12);">👥</div>
+          <h3 id="ss7h">رواتب وموارد بشرية</h3>
+          <p id="ss7p">إعداد كشوف المرتبات، احتساب التأمينات الاجتماعية، الاستقطاعات الضريبية على المرتبات والعوائد.</p>
+          <div class="arrow" style="margin-top:16px">→</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background: rgba(16,185,129,0.12);">🔍</div>
+          <h3 id="ss8h">حل النزاعات الضريبية</h3>
+          <p id="ss8p">تمثيل العملاء أمام مصلحة الضرائب، حل الخلافات، التظلمات، ولجان الطعن بخبرة قانونية وضريبية متخصصة.</p>
+          <div class="arrow" style="margin-top:16px">→</div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background: rgba(99,102,241,0.12);">🏦</div>
+          <h3 id="ss9h">العلاقات البنكية والتمويل</h3>
+          <p id="ss9p">إعداد الملفات البنكية لطلبات القروض والتمويل، دراسات الائتمان، وإعداد خطط السداد والتدفق النقدي.</p>
+          <div class="arrow" style="margin-top:16px">→</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="cta-section">
+    <div class="container">
+      <h2 id="scta-t">هل تحتاج خدمة غير مدرجة؟</h2>
+      <p id="scta-d">تواصل معنا وسنجد الحل المناسب لاحتياجاتك</p>
+      <div class="cta-btns"><button class="btn-white" onclick="showPage('contact')" id="scta-b">تواصل معنا الآن</button></div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════ ABOUT PAGE ══════════ -->
+<div class="page" id="page-about">
+  <div class="page-hero">
+    <div class="section-label">👥 <span id="ap-sl">من نحن</span></div>
+    <h1 id="ap-title">قصة مكتبنا</h1>
+    <p id="ap-desc">ثلاثة عقود من الخبرة والثقة والتميز في خدمة عملائنا</p>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <div class="section-label">📖 <span id="ab-sl">قصتنا</span></div>
+          <h2 class="section-title" id="ab-title">نبني الثقة منذ 2004</h2>
+          <p class="section-desc" id="ab-desc">تأسس مكتب المحاسب وشركاه عام 2004 برؤية واحدة: تقديم خدمات مالية وضريبية بمستوى عالمي للشركات المصرية والعربية.</p>
+          <div class="about-features">
+            <div class="feature-item">
+              <span class="feature-icon">🎯</span>
+              <div class="feature-text"><h4 id="f1h">رؤيتنا</h4><p id="f1p">أن نكون الشريك المالي الأول لكل شركة ناجحة في مصر والمنطقة العربية من خلال خدمة استثنائية ونزاهة مطلقة.</p></div>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">💡</span>
+              <div class="feature-text"><h4 id="f2h">مهمتنا</h4><p id="f2p">تبسيط التعقيدات الضريبية والمحاسبية لعملائنا وتمكينهم من التركيز على نمو أعمالهم بثقة ووضوح مالي كامل.</p></div>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">⚖️</span>
+              <div class="feature-text"><h4 id="f3h">قيمنا</h4><p id="f3p">النزاهة والشفافية والاحترافية والابتكار. نلتزم بالمعايير الأخلاقية العالية في كل تعاملاتنا المهنية.</p></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="about-visual">
+            <div class="about-stat-card featured">
+              <div class="big-num">20<span class="unit">+</span></div>
+              <div class="desc" id="as1">سنة من الخبرة المتراكمة</div>
+            </div>
+            <div class="about-stat-card">
+              <div class="big-num" style="color:var(--primary)">850<span class="unit" style="font-size:18px;color:var(--gold)">+</span></div>
+              <div class="desc" id="as2">عميل نشط حالياً</div>
+            </div>
+            <div class="about-stat-card">
+              <div class="big-num" style="color:var(--primary)">98<span class="unit">%</span></div>
+              <div class="desc" id="as3">معدل رضا العملاء</div>
+            </div>
+            <div class="about-stat-card">
+              <div class="big-num" style="color:var(--gold)">45<span class="unit" style="color:var(--gold)">+</span></div>
+              <div class="desc" id="as4">خبير معتمد في الفريق</div>
+            </div>
+            <div class="about-stat-card">
+              <div class="big-num" style="color:var(--success)">12<span class="unit" style="color:var(--success)">+</span></div>
+              <div class="desc" id="as5">جائزة تميز مهني</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section" style="background: var(--surface-2); border-top: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-label">👨‍💼 <span id="team-sl">فريقنا</span></div>
+      <h2 class="section-title" id="team-title">خبراؤنا المعتمدون</h2>
+      <p class="section-desc" id="team-desc">فريق من أمهر المحاسبين والمستشارين الضريبيين المعتمدين في مصر</p>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">👨‍💼</div>
+          <div class="team-info"><h3 id="tm1n">محمد أحمد علي</h3><p id="tm1r">مؤسس ورئيس المكتب</p><span class="team-badge">CPA · IFRS</span></div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="background:linear-gradient(135deg,#8B5CF6,#D97706)">👩‍💼</div>
+          <div class="team-info"><h3 id="tm2n">د. سارة محمود</h3><p id="tm2r">مدير الضرائب</p><span class="team-badge">CTA · Tax Expert</span></div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="background:linear-gradient(135deg,#16A34A,#3B82F6)">👨‍💻</div>
+          <div class="team-info"><h3 id="tm3n">أ. خالد يوسف</h3><p id="tm3r">مدير التدقيق</p><span class="team-badge">CMA · Auditor</span></div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="background:linear-gradient(135deg,#D97706,#EF4444)">👩‍💻</div>
+          <div class="team-info"><h3 id="tm4n">م. هنا إبراهيم</h3><p id="tm4r">مدير الاستشارات</p><span class="team-badge">MBA · Advisor</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════ PRICING PAGE ══════════ -->
+<div class="page" id="page-pricing">
+  <div class="page-hero">
+    <div class="section-label">💰 <span id="pp-sl">الأسعار</span></div>
+    <h1 id="pp-title">باقات مرنة لكل الأعمال</h1>
+    <p id="pp-desc">اختر الباقة المناسبة لحجم أعمالك واحتياجاتك. جميع الباقات تشمل استشارة مجانية أولية.</p>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3 id="pc1h">الباقة الأساسية</h3>
+          <p style="font-size:13px;color:var(--text-secondary)" id="pc1d">مثالية للشركات الصغيرة والناشئة</p>
+          <div class="price" id="pc1p">2,500 <span id="pc1u">ج.م</span></div>
+          <div class="period" id="pc1per">شهرياً</div>
+          <ul class="pricing-features">
+            <li><span class="check">✓</span> <span id="pf1-1">محاسبة شهرية كاملة</span></li>
+            <li><span class="check">✓</span> <span id="pf1-2">إقرار ضريبة القيمة المضافة</span></li>
+            <li><span class="check">✓</span> <span id="pf1-3">كشوف المرتبات حتى 10 موظفين</span></li>
+            <li><span class="check">✓</span> <span id="pf1-4">تقرير مالي ربع سنوي</span></li>
+            <li style="opacity:0.4"><span class="check">✗</span> <span id="pf1-5">التدقيق الخارجي</span></li>
+            <li style="opacity:0.4"><span class="check">✗</span> <span id="pf1-6">استشارات ضريبية متخصصة</span></li>
+          </ul>
+          <button class="btn-pricing dark" onclick="showPage('contact')" id="pb1">ابدأ الآن</button>
+        </div>
+        <div class="pricing-card featured">
+          <div class="popular-badge" id="pop-badge">الأكثر طلباً</div>
+          <h3 id="pc2h">الباقة المتقدمة</h3>
+          <p style="font-size:13px;color:rgba(255,255,255,0.75)" id="pc2d">للشركات المتوسطة والنامية</p>
+          <div class="price" id="pc2p">5,500 <span id="pc2u">ج.م</span></div>
+          <div class="period" id="pc2per">شهرياً</div>
+          <ul class="pricing-features">
+            <li><span class="check">✓</span> <span id="pf2-1">كل مزايا الباقة الأساسية</span></li>
+            <li><span class="check">✓</span> <span id="pf2-2">إقرار ضريبة الدخل السنوي</span></li>
+            <li><span class="check">✓</span> <span id="pf2-3">كشوف مرتبات حتى 50 موظف</span></li>
+            <li><span class="check">✓</span> <span id="pf2-4">تقارير مالية شهرية مفصّلة</span></li>
+            <li><span class="check">✓</span> <span id="pf2-5">استشارات ضريبية غير محدودة</span></li>
+            <li style="opacity:0.7"><span class="check">✗</span> <span id="pf2-6">تدقيق خارجي معتمد</span></li>
+          </ul>
+          <button class="btn-pricing light" onclick="showPage('contact')" id="pb2">ابدأ الآن</button>
+        </div>
+        <div class="pricing-card">
+          <h3 id="pc3h">باقة المؤسسات</h3>
+          <p style="font-size:13px;color:var(--text-secondary)" id="pc3d">للشركات الكبيرة والمجموعات</p>
+          <div class="price" id="pc3p">حسب الطلب</div>
+          <div class="period" id="pc3per">يُحدد حسب حجم الأعمال</div>
+          <ul class="pricing-features">
+            <li><span class="check">✓</span> <span id="pf3-1">جميع الخدمات بلا حدود</span></li>
+            <li><span class="check">✓</span> <span id="pf3-2">محاسب مخصص على مدار الساعة</span></li>
+            <li><span class="check">✓</span> <span id="pf3-3">تدقيق خارجي معتمد سنوي</span></li>
+            <li><span class="check">✓</span> <span id="pf3-4">تمثيل أمام مصلحة الضرائب</span></li>
+            <li><span class="check">✓</span> <span id="pf3-5">دراسات الجدوى والتقييم</span></li>
+            <li><span class="check">✓</span> <span id="pf3-6">SLA مضمون 4 ساعات</span></li>
+          </ul>
+          <button class="btn-pricing dark" onclick="showPage('contact')" id="pb3">تواصل للسعر</button>
+        </div>
+      </div>
+      <p style="text-align:center;margin-top:32px;font-size:14px;color:var(--text-secondary)" id="pricing-note">جميع الأسعار بالجنيه المصري وتشمل ضريبة القيمة المضافة. تتوفر تخفيضات للعقود السنوية.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════ CONTACT PAGE ══════════ -->
+<div class="page" id="page-contact">
+  <div class="page-hero">
+    <div class="section-label">📞 <span id="cp-sl">تواصل معنا</span></div>
+    <h1 id="cp-title">نحن هنا لمساعدتك</h1>
+    <p id="cp-desc">تواصل معنا الآن واحصل على استشارة مجانية مع أحد خبرائنا</p>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item">
+            <span class="contact-item-icon">📍</span>
+            <div><h4 id="ci1h">العنوان</h4><p id="ci1p">١٢ شارع التحرير، الدقي، الجيزة<br>القاهرة، جمهورية مصر العربية</p></div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-icon">📞</span>
+            <div><h4 id="ci2h">الهاتف</h4><p>+20 2 3760 0000<br>+20 100 000 0000</p></div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-icon">✉️</span>
+            <div><h4 id="ci3h">البريد الإلكتروني</h4><p>info@almuhasib.com<br>tax@almuhasib.com</p></div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-icon">🕐</span>
+            <div><h4 id="ci4h">ساعات العمل</h4><p id="ci4p">السبت – الخميس: ٩ ص – ٦ م<br>الجمعة: مغلق</p></div>
+          </div>
+        </div>
+        <div class="contact-form">
+          <h3 style="font-size:20px;font-weight:700;margin-bottom:24px" id="form-title">أرسل لنا رسالة</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label id="lbl-name">الاسم الكامل</label>
+              <input type="text" id="inp-name" placeholder="محمد أحمد">
+            </div>
+            <div class="form-group">
+              <label id="lbl-email">البريد الإلكتروني</label>
+              <input type="email" id="inp-email" placeholder="example@mail.com">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label id="lbl-phone">رقم الهاتف</label>
+              <input type="tel" id="inp-phone" placeholder="+20 100 000 0000">
+            </div>
+            <div class="form-group">
+              <label id="lbl-service">الخدمة المطلوبة</label>
+              <select id="inp-service">
+                <option id="sopt0">اختر الخدمة</option>
+                <option id="sopt1">المحاسبة العامة</option>
+                <option id="sopt2">الإقرارات الضريبية</option>
+                <option id="sopt3">تأسيس شركات</option>
+                <option id="sopt4">التدقيق والمراجعة</option>
+                <option id="sopt5">استشارة مالية</option>
+                <option id="sopt6">أخرى</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label id="lbl-msg">رسالتك</label>
+            <textarea id="inp-msg" placeholder="اكتب رسالتك أو استفسارك هنا..."></textarea>
+          </div>
+          <button class="btn-submit" onclick="submitForm()" id="btn-submit">إرسال الرسالة 🚀</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo" style="margin-bottom:8px">
+        <div class="logo-icon" style="width:38px;height:38px;font-size:17px">م</div>
+        <div class="logo-text"><span class="name" id="f-logo-name">المحاسب وشركاه</span><span class="sub" id="f-logo-sub">مكتب محاسبة وضرائب</span></div>
+      </div>
+      <p id="f-desc">شريكك المالي الموثوق. نقدم خدمات محاسبية وضريبية باحترافية عالية منذ عام 2004.</p>
+      <div class="footer-social">
+        <a class="social-btn" href="#" title="LinkedIn">in</a>
+        <a class="social-btn" href="#" title="Twitter">𝕏</a>
+        <a class="social-btn" href="#" title="Facebook">f</a>
+        <a class="social-btn" href="#" title="WhatsApp">📱</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4 id="fc1h">الخدمات</h4>
+      <ul>
+        <li><a id="fc1-1">المحاسبة العامة</a></li>
+        <li><a id="fc1-2">الضرائب والإقرارات</a></li>
+        <li><a id="fc1-3">تأسيس الشركات</a></li>
+        <li><a id="fc1-4">التدقيق والمراجعة</a></li>
+        <li><a id="fc1-5">الاستشارات المالية</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 id="fc2h">روابط سريعة</h4>
+      <ul>
+        <li><a onclick="showPage('home')" id="fc2-1">الرئيسية</a></li>
+        <li><a onclick="showPage('about')" id="fc2-2">من نحن</a></li>
+        <li><a onclick="showPage('pricing')" id="fc2-3">الأسعار</a></li>
+        <li><a onclick="showPage('contact')" id="fc2-4">تواصل معنا</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 id="fc3h">التواصل</h4>
+      <ul>
+        <li><a>+20 2 3760 0000</a></li>
+        <li><a>info@almuhasib.com</a></li>
+        <li><a id="fc3-loc">الدقي، الجيزة، القاهرة</a></li>
+        <li><a id="fc3-hrs">السبت – الخميس: ٩ص–٦م</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p id="footer-copy">© 2024 المحاسب وشركاه. جميع الحقوق محفوظة.</p>
+    <p id="footer-note">مرخص من هيئة الرقابة المالية · عضو ICPA</p>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ تم إرسال رسالتك بنجاح! سنتواصل معك قريباً.</div>
+
+<script>
+// ── STATE ──
+let currentLang = 'ar';
+let currentTheme = 'light';
+let currentPage = 'home';
+
+// ── TRANSLATIONS ──
+const T = {
+  ar: {
+    'logo-name': 'المحاسب وشركاه',
+    'logo-sub': 'مكتب محاسبة وضرائب',
+    'nav-home': 'الرئيسية',
+    'nav-services': 'الخدمات',
+    'nav-about': 'من نحن',
+    'nav-pricing': 'الأسعار',
+    'nav-contact': 'تواصل معنا',
+    'nav-cta': 'استشارة مجانية',
+    'm-home': 'الرئيسية',
+    'm-services': 'الخدمات',
+    'm-about': 'من نحن',
+    'm-pricing': 'الأسعار',
+    'm-contact': 'تواصل معنا',
+    'm-cta': 'استشارة مجانية',
+    'hero-badge-text': 'خبرة تمتد لأكثر من 20 عامًا في المنطقة',
+    'hero-title': 'خدمات محاسبية <span class="accent">موثوقة</span><br>لنجاح أعمالك',
+    'hero-desc': 'نقدم حلولاً متكاملة في المحاسبة والضرائب وتأسيس الشركات. نضمن الامتثال الضريبي الكامل وتحقيق أفضل النتائج المالية لعملائنا.',
+    'hero-cta1': '🚀 احصل على استشارة مجانية',
+    'hero-cta2': '← اكتشف خدماتنا',
+    'stat1-label': 'عميل راضٍ',
+    'stat2-label': 'سنة خبرة',
+    'stat3-label': 'نسبة الامتثال',
+    'float1-num': '98%',
+    'float1-lbl': 'نسبة رضا العملاء',
+    'float2-num': '+850',
+    'float2-lbl': 'عميل نشط',
+    'card-title': 'الأداء المالي 2024',
+    'card-badge': '↑ 24%',
+    'sr1': 'الإيرادات',
+    'sr2': 'التوفير الضريبي',
+    'sr3': 'معدل الامتثال',
+    'sl-services': 'خدماتنا',
+    'services-title-home': 'حلول متكاملة لكل احتياجاتك',
+    'services-desc-home': 'نقدم طيفاً واسعاً من الخدمات المالية والضريبية المصممة لتلبية متطلبات الشركات بمختلف أحجامها.',
+    's1h': 'المحاسبة العامة', 's1p': 'إعداد الدفاتر المحاسبية والقوائم المالية الدورية وفق المعايير الدولية IFRS وضمان دقة البيانات.', 's1a': 'اعرف أكثر →',
+    's2h': 'الإقرارات الضريبية', 's2p': 'تقديم الإقرارات الضريبية في المواعيد المحددة وتحقيق أعلى توفير ضريبي مشروع لعملائنا.', 's2a': 'اعرف أكثر →',
+    's3h': 'تأسيس الشركات', 's3p': 'متابعة جميع إجراءات تأسيس الشركات والسجل التجاري والتراخيص اللازمة بسرعة وكفاءة.', 's3a': 'اعرف أكثر →',
+    's4h': 'التدقيق والمراجعة', 's4p': 'مراجعة شاملة للحسابات والعمليات المالية لضمان الدقة والامتثال للمعايير المحاسبية.', 's4a': 'اعرف أكثر →',
+    's5h': 'الاستشارات المالية', 's5p': 'تقديم استشارات استراتيجية لتحسين الأداء المالي وزيادة الربحية واتخاذ قرارات مدروسة.', 's5a': 'اعرف أكثر →',
+    's6h': 'ضريبة القيمة المضافة', 's6p': 'تسجيل وتقديم إقرارات ضريبة القيمة المضافة وحل النزاعات الضريبية مع مصلحة الضرائب.', 's6a': 'اعرف أكثر →',
+    'sl-why': 'لماذا نحن',
+    'why-title': 'ما يميزنا عن غيرنا',
+    'w1h': 'سرية تامة وأمان كامل', 'w1p': 'نلتزم بأعلى معايير السرية في التعامل مع بيانات عملائنا المالية والضريبية بموجب اتفاقيات قانونية صارمة.',
+    'w2h': 'سرعة في الإنجاز', 'w2p': 'نلتزم بالمواعيد المحددة مع ضمان الجودة والدقة في كل مرحلة من مراحل العمل دون تأخير.',
+    'w3h': 'فريق متخصص ومعتمد', 'w3p': 'فريقنا مكوّن من محاسبين معتمدين CPA وCMA وخبراء ضرائب بخبرات تمتد لعقود في السوق المصري والعربي.',
+    'w4h': 'خدمة 24/7 وتقارير لحظية', 'w4p': 'نوفر بوابة إلكترونية لعملائنا للاطلاع على تقاريرهم المالية في أي وقت مع دعم مباشر على مدار الساعة.',
+    'process-title': 'خطوات العمل معنا',
+    'p1h': 'استشارة مجانية', 'p1p': 'نبدأ بتحليل وضعك المالي والضريبي ووضع خطة عمل مخصصة.',
+    'p2h': 'جمع المستندات', 'p2p': 'نتابع معك جمع كل الوثائق والبيانات المطلوبة بسهولة تامة.',
+    'p3h': 'المعالجة والمراجعة', 'p3p': 'يقوم فريقنا بمعالجة البيانات ومراجعتها بدقة عالية قبل الإرسال.',
+    'p4h': 'التسليم والمتابعة', 'p4p': 'نُقدم التقارير ونتابع معك أي استفسارات أو تعديلات لاحقة.',
+    'sl-test': 'آراء العملاء',
+    'test-title': 'ماذا يقول عملاؤنا',
+    't1': '"خدمة احترافية من الدرجة الأولى. وفّر لنا المكتب أكثر من 200 ألف جنيه كتوفير ضريبي مشروع خلال العام الأول فقط. أنصح بهم بشدة لأي شركة جادة."',
+    't1n': 'م. محمد السعيد', 't1r': 'مدير عام - شركة الإبداع للبناء',
+    't2': '"تعاملت مع مكاتب كثيرة قبلهم، لكن هذا المكتب يتميز بالالتزام بالمواعيد والشفافية الكاملة. فريق محترف وردود سريعة على كل استفساراتي."',
+    't2n': 'أ. نورا الرشيد', 't2r': 'مالكة - سلسلة مطاعم نورا',
+    't3': '"ساعدونا في تأسيس شركتنا من الصفر ومتابعة جميع الإجراءات الضريبية. أصبحنا في راحة تامة بشأن الملف الضريبي بعد أن كان هاجساً كبيراً."',
+    't3n': 'أ. أحمد كمال', 't3r': 'CEO - شركة تقنية ناشئة',
+    'cta-title': 'جاهز لتحسين وضعك المالي؟',
+    'cta-desc': 'تواصل معنا اليوم للحصول على استشارة مجانية مع أحد خبرائنا المعتمدين',
+    'cta-btn1': 'تواصل الآن',
+    'cta-btn2': 'عرض الخدمات',
+    // Services page
+    'sp-sl': 'خدماتنا', 'sp-title': 'خدماتنا المتخصصة', 'sp-desc': 'حلول مالية وضريبية متكاملة لكل مرحلة من مراحل نمو أعمالك',
+    'ss1h': 'المحاسبة العامة والإفصاح', 'ss1p': 'إعداد دفاتر اليومية والأستاذ العام وقوائم الدخل والمركز المالي وفق معايير IFRS.',
+    'ss2h': 'ضريبة الدخل والإقرارات', 'ss2p': 'تقديم الإقرارات السنوية لضريبة الدخل على الشركات والأفراد. تحقيق التوفير الضريبي الأمثل ضمن الإطار القانوني.',
+    'ss3h': 'ضريبة القيمة المضافة', 'ss3p': 'تسجيل المنشآت في منظومة الفاتورة الإلكترونية. إعداد وتقديم الإقرارات الدورية والتسويات الضريبية.',
+    'ss4h': 'تأسيس الشركات والسجل التجاري', 'ss4p': 'متابعة إجراءات تأسيس جميع أنواع الشركات، الحصول على السجل التجاري، الكود الضريبي، وكل التراخيص اللازمة.',
+    'ss5h': 'التدقيق والمراجعة الخارجية', 'ss5p': 'مراجعة مستقلة للقوائم المالية وفق معايير التدقيق الدولية. تقارير المدقق الخارجي للبنوك والجهات الرسمية.',
+    'ss6h': 'الاستشارات المالية والتخطيط', 'ss6p': 'دراسات الجدوى الاقتصادية، التخطيط المالي الاستراتيجي، إعادة الهيكلة المالية، وتحليل الأداء المالي.',
+    'ss7h': 'رواتب وموارد بشرية', 'ss7p': 'إعداد كشوف المرتبات، احتساب التأمينات الاجتماعية، الاستقطاعات الضريبية على المرتبات والعوائد.',
+    'ss8h': 'حل النزاعات الضريبية', 'ss8p': 'تمثيل العملاء أمام مصلحة الضرائب، حل الخلافات، التظلمات، ولجان الطعن بخبرة قانونية وضريبية متخصصة.',
+    'ss9h': 'العلاقات البنكية والتمويل', 'ss9p': 'إعداد الملفات البنكية لطلبات القروض والتمويل، دراسات الائتمان، وإعداد خطط السداد والتدفق النقدي.',
+    'scta-t': 'هل تحتاج خدمة غير مدرجة؟', 'scta-d': 'تواصل معنا وسنجد الحل المناسب لاحتياجاتك', 'scta-b': 'تواصل معنا الآن',
+    // About
+    'ap-sl': 'من نحن', 'ap-title': 'قصة مكتبنا', 'ap-desc': 'ثلاثة عقود من الخبرة والثقة والتميز في خدمة عملائنا',
+    'ab-sl': 'قصتنا', 'ab-title': 'نبني الثقة منذ 2004',
+    'ab-desc': 'تأسس مكتب المحاسب وشركاه عام 2004 برؤية واحدة: تقديم خدمات مالية وضريبية بمستوى عالمي للشركات المصرية والعربية.',
+    'f1h': 'رؤيتنا', 'f1p': 'أن نكون الشريك المالي الأول لكل شركة ناجحة في مصر والمنطقة العربية.',
+    'f2h': 'مهمتنا', 'f2p': 'تبسيط التعقيدات الضريبية والمحاسبية لعملائنا وتمكينهم من التركيز على نمو أعمالهم.',
+    'f3h': 'قيمنا', 'f3p': 'النزاهة والشفافية والاحترافية والابتكار في كل تعاملاتنا المهنية.',
+    'as1': 'سنة من الخبرة المتراكمة', 'as2': 'عميل نشط حالياً', 'as3': 'معدل رضا العملاء', 'as4': 'خبير معتمد في الفريق', 'as5': 'جائزة تميز مهني',
+    'team-sl': 'فريقنا', 'team-title': 'خبراؤنا المعتمدون', 'team-desc': 'فريق من أمهر المحاسبين والمستشارين الضريبيين المعتمدين في مصر',
+    'tm1n': 'محمد أحمد علي', 'tm1r': 'مؤسس ورئيس المكتب',
+    'tm2n': 'د. سارة محمود', 'tm2r': 'مدير الضرائب',
+    'tm3n': 'أ. خالد يوسف', 'tm3r': 'مدير التدقيق',
+    'tm4n': 'م. هنا إبراهيم', 'tm4r': 'مدير الاستشارات',
+    // Pricing
+    'pp-sl': 'الأسعار', 'pp-title': 'باقات مرنة لكل الأعمال', 'pp-desc': 'اختر الباقة المناسبة لحجم أعمالك واحتياجاتك.',
+    'pop-badge': 'الأكثر طلباً',
+    'pc1h': 'الباقة الأساسية', 'pc1d': 'مثالية للشركات الصغيرة والناشئة', 'pc1p': '2,500 ', 'pc1u': 'ج.م', 'pc1per': 'شهرياً',
+    'pf1-1': 'محاسبة شهرية كاملة', 'pf1-2': 'إقرار ضريبة القيمة المضافة', 'pf1-3': 'كشوف المرتبات حتى 10 موظفين', 'pf1-4': 'تقرير مالي ربع سنوي', 'pf1-5': 'التدقيق الخارجي', 'pf1-6': 'استشارات ضريبية متخصصة',
+    'pb1': 'ابدأ الآن',
+    'pc2h': 'الباقة المتقدمة', 'pc2d': 'للشركات المتوسطة والنامية', 'pc2p': '5,500 ', 'pc2u': 'ج.م', 'pc2per': 'شهرياً',
+    'pf2-1': 'كل مزايا الباقة الأساسية', 'pf2-2': 'إقرار ضريبة الدخل السنوي', 'pf2-3': 'كشوف مرتبات حتى 50 موظف', 'pf2-4': 'تقارير مالية شهرية مفصّلة', 'pf2-5': 'استشارات ضريبية غير محدودة', 'pf2-6': 'تدقيق خارجي معتمد',
+    'pb2': 'ابدأ الآن',
+    'pc3h': 'باقة المؤسسات', 'pc3d': 'للشركات الكبيرة والمجموعات', 'pc3p': 'حسب الطلب', 'pc3per': 'يُحدد حسب حجم الأعمال',
+    'pf3-1': 'جميع الخدمات بلا حدود', 'pf3-2': 'محاسب مخصص على مدار الساعة', 'pf3-3': 'تدقيق خارجي معتمد سنوي', 'pf3-4': 'تمثيل أمام مصلحة الضرائب', 'pf3-5': 'دراسات الجدوى والتقييم', 'pf3-6': 'SLA مضمون 4 ساعات',
+    'pb3': 'تواصل للسعر',
+    'pricing-note': 'جميع الأسعار بالجنيه المصري وتشمل ضريبة القيمة المضافة. تتوفر تخفيضات للعقود السنوية.',
+    // Contact
+    'cp-sl': 'تواصل معنا', 'cp-title': 'نحن هنا لمساعدتك', 'cp-desc': 'تواصل معنا الآن واحصل على استشارة مجانية مع أحد خبرائنا',
+    'ci1h': 'العنوان', 'ci1p': '١٢ شارع التحرير، الدقي، الجيزة\nالقاهرة، جمهورية مصر العربية',
+    'ci2h': 'الهاتف', 'ci3h': 'البريد الإلكتروني',
+    'ci4h': 'ساعات العمل', 'ci4p': 'السبت – الخميس: ٩ ص – ٦ م\nالجمعة: مغلق',
+    'form-title': 'أرسل لنا رسالة',
+    'lbl-name': 'الاسم الكامل', 'lbl-email': 'البريد الإلكتروني', 'lbl-phone': 'رقم الهاتف', 'lbl-service': 'الخدمة المطلوبة', 'lbl-msg': 'رسالتك',
+    'inp-name': 'محمد أحمد', 'inp-email': 'example@mail.com', 'inp-phone': '+20 100 000 0000', 'inp-msg': 'اكتب رسالتك أو استفسارك هنا...',
+    'sopt0': 'اختر الخدمة', 'sopt1': 'المحاسبة العامة', 'sopt2': 'الإقرارات الضريبية', 'sopt3': 'تأسيس شركات', 'sopt4': 'التدقيق والمراجعة', 'sopt5': 'استشارة مالية', 'sopt6': 'أخرى',
+    'btn-submit': 'إرسال الرسالة 🚀',
+    // Footer
+    'f-logo-name': 'المحاسب وشركاه', 'f-logo-sub': 'مكتب محاسبة وضرائب',
+    'f-desc': 'شريكك المالي الموثوق. نقدم خدمات محاسبية وضريبية باحترافية عالية منذ عام 2004.',
+    'fc1h': 'الخدمات',
+    'fc1-1': 'المحاسبة العامة', 'fc1-2': 'الضرائب والإقرارات', 'fc1-3': 'تأسيس الشركات', 'fc1-4': 'التدقيق والمراجعة', 'fc1-5': 'الاستشارات المالية',
+    'fc2h': 'روابط سريعة',
+    'fc2-1': 'الرئيسية', 'fc2-2': 'من نحن', 'fc2-3': 'الأسعار', 'fc2-4': 'تواصل معنا',
+    'fc3h': 'التواصل',
+    'fc3-loc': 'الدقي، الجيزة، القاهرة', 'fc3-hrs': 'السبت – الخميس: ٩ص–٦م',
+    'footer-copy': '© 2024 المحاسب وشركاه. جميع الحقوق محفوظة.',
+    'footer-note': 'مرخص من هيئة الرقابة المالية · عضو ICPA',
+    'toast': '✅ تم إرسال رسالتك بنجاح! سنتواصل معك قريباً.',
+  },
+  en: {
+    'logo-name': 'Al-Muhasib & Co.',
+    'logo-sub': 'Accounting & Tax Office',
+    'nav-home': 'Home',
+    'nav-services': 'Services',
+    'nav-about': 'About Us',
+    'nav-pricing': 'Pricing',
+    'nav-contact': 'Contact',
+    'nav-cta': 'Free Consultation',
+    'm-home': 'Home', 'm-services': 'Services', 'm-about': 'About', 'm-pricing': 'Pricing', 'm-contact': 'Contact',
+    'm-cta': 'Free Consultation',
+    'hero-badge-text': 'Over 20 Years of Regional Expertise',
+    'hero-title': 'Trusted <span class="accent">Accounting</span><br>Services for Your Success',
+    'hero-desc': 'We deliver comprehensive accounting, tax, and company formation solutions. We ensure full tax compliance and optimal financial outcomes for our clients.',
+    'hero-cta1': '🚀 Get a Free Consultation',
+    'hero-cta2': 'Explore Our Services →',
+    'stat1-label': 'Satisfied Clients',
+    'stat2-label': 'Years Experience',
+    'stat3-label': 'Compliance Rate',
+    'float1-num': '98%', 'float1-lbl': 'Client Satisfaction',
+    'float2-num': '+850', 'float2-lbl': 'Active Clients',
+    'card-title': 'Financial Performance 2024', 'card-badge': '↑ 24%',
+    'sr1': 'Revenue', 'sr2': 'Tax Savings', 'sr3': 'Compliance Rate',
+    'sl-services': 'Services',
+    'services-title-home': 'Complete Solutions for Every Need',
+    'services-desc-home': 'We offer a wide range of financial and tax services designed to meet the needs of businesses of all sizes.',
+    's1h': 'General Accounting', 's1p': 'Preparation of financial books and periodic financial statements per IFRS standards, ensuring data accuracy.', 's1a': 'Learn More →',
+    's2h': 'Tax Returns', 's2p': 'Timely submission of tax returns and achieving maximum legal tax savings for our clients.', 's2a': 'Learn More →',
+    's3h': 'Company Formation', 's3p': 'Complete follow-up on all company registration procedures, commercial registry, and necessary licenses.', 's3a': 'Learn More →',
+    's4h': 'Audit & Review', 's4p': 'Comprehensive review of accounts and financial operations to ensure accuracy and compliance.', 's4a': 'Learn More →',
+    's5h': 'Financial Consulting', 's5p': 'Strategic consulting to improve financial performance, increase profitability, and make informed decisions.', 's5a': 'Learn More →',
+    's6h': 'VAT Services', 's6p': 'VAT registration, periodic return filing, and resolving tax disputes with the Tax Authority.', 's6a': 'Learn More →',
+    'sl-why': 'Why Us',
+    'why-title': 'What Sets Us Apart',
+    'w1h': 'Complete Confidentiality', 'w1p': 'We adhere to the highest confidentiality standards in handling our clients\' financial and tax data under strict legal agreements.',
+    'w2h': 'Fast Delivery', 'w2p': 'We commit to deadlines while guaranteeing quality and accuracy at every stage of the work without delay.',
+    'w3h': 'Certified Expert Team', 'w3p': 'Our team consists of CPA and CMA certified accountants and tax experts with decades of experience in Egyptian and Arab markets.',
+    'w4h': '24/7 Service & Live Reports', 'w4p': 'We provide a client portal to view financial reports anytime, with direct support around the clock.',
+    'process-title': 'How We Work',
+    'p1h': 'Free Consultation', 'p1p': 'We start by analyzing your financial and tax situation and creating a custom action plan.',
+    'p2h': 'Document Collection', 'p2p': 'We guide you through gathering all required documents and data with ease.',
+    'p3h': 'Processing & Review', 'p3p': 'Our team processes and reviews data with high accuracy before submission.',
+    'p4h': 'Delivery & Follow-up', 'p4p': 'We deliver reports and follow up on any questions or subsequent amendments.',
+    'sl-test': 'Client Reviews',
+    'test-title': 'What Our Clients Say',
+    't1': '"A first-class professional service. The firm saved us over EGP 200,000 in legal tax savings in the first year alone. Highly recommended for any serious business."',
+    't1n': 'Eng. Mohammed Al-Said', 't1r': 'CEO - Al-Ibda\' Construction',
+    't2': '"I\'ve worked with many firms before, but this office stands out for punctuality and full transparency. A professional team with quick responses to all my queries."',
+    't2n': 'Ms. Noura Al-Rashid', 't2r': 'Owner - Noura Restaurant Chain',
+    't3': '"They helped us establish our company from scratch and managed all tax procedures. Our tax file is no longer a worry — it used to be our biggest concern."',
+    't3n': 'Mr. Ahmed Kamal', 't3r': 'CEO - Tech Startup',
+    'cta-title': 'Ready to Improve Your Financial Standing?',
+    'cta-desc': 'Contact us today for a free consultation with one of our certified experts.',
+    'cta-btn1': 'Contact Us Now',
+    'cta-btn2': 'View Services',
+    // Services page
+    'sp-sl': 'Services', 'sp-title': 'Our Specialized Services', 'sp-desc': 'Comprehensive financial and tax solutions for every stage of your business growth.',
+    'ss1h': 'General Accounting & Disclosure', 'ss1p': 'Preparation of journals, general ledger, income statements, and balance sheets per IFRS standards.',
+    'ss2h': 'Income Tax & Returns', 'ss2p': 'Filing annual income tax returns for corporates and individuals. Achieving optimal tax savings within the legal framework.',
+    'ss3h': 'VAT Services', 'ss3p': 'Entity registration in the e-invoice system. Preparation and filing of periodic returns and tax settlements.',
+    'ss4h': 'Company Formation & Registry', 'ss4p': 'Full follow-up on all types of company formation, commercial registry, tax code, and all required licenses.',
+    'ss5h': 'External Audit & Review', 'ss5p': 'Independent financial statement review per international auditing standards. External auditor reports for banks and official entities.',
+    'ss6h': 'Financial Consulting & Planning', 'ss6p': 'Feasibility studies, strategic financial planning, financial restructuring, and performance analysis.',
+    'ss7h': 'Payroll & HR', 'ss7p': 'Payroll preparation, social insurance calculation, tax deductions on salaries and returns.',
+    'ss8h': 'Tax Dispute Resolution', 'ss8p': 'Representing clients before the Tax Authority, resolving disputes, appeals, and objection committees.',
+    'ss9h': 'Banking & Finance Relations', 'ss9p': 'Preparing banking files for loan and financing applications, credit studies, and repayment plan preparation.',
+    'scta-t': 'Need a Service Not Listed?', 'scta-d': 'Contact us and we\'ll find the right solution for your needs.', 'scta-b': 'Contact Us Now',
+    // About
+    'ap-sl': 'About Us', 'ap-title': 'Our Story', 'ap-desc': 'Two decades of expertise, trust, and excellence serving our clients.',
+    'ab-sl': 'Our Story', 'ab-title': 'Building Trust Since 2004',
+    'ab-desc': 'Al-Muhasib & Co. was founded in 2004 with one vision: providing world-class financial and tax services to Egyptian and Arab businesses.',
+    'f1h': 'Our Vision', 'f1p': 'To be the primary financial partner for every successful company in Egypt and the Arab region.',
+    'f2h': 'Our Mission', 'f2p': 'Simplifying tax and accounting complexities for our clients, empowering them to focus on growing their business.',
+    'f3h': 'Our Values', 'f3p': 'Integrity, transparency, professionalism, and innovation in all our professional dealings.',
+    'as1': 'Years of Accumulated Experience', 'as2': 'Currently Active Clients', 'as3': 'Client Satisfaction Rate', 'as4': 'Certified Experts on Team', 'as5': 'Professional Excellence Awards',
+    'team-sl': 'Our Team', 'team-title': 'Our Certified Experts', 'team-desc': 'A team of Egypt\'s finest certified accountants and tax advisors.',
+    'tm1n': 'Mohammed Ahmed Ali', 'tm1r': 'Founder & Managing Partner',
+    'tm2n': 'Dr. Sara Mahmoud', 'tm2r': 'Tax Director',
+    'tm3n': 'Mr. Khaled Youssef', 'tm3r': 'Audit Director',
+    'tm4n': 'Ms. Hana Ibrahim', 'tm4r': 'Consulting Director',
+    // Pricing
+    'pp-sl': 'Pricing', 'pp-title': 'Flexible Plans for Every Business', 'pp-desc': 'Choose the right package for your business size and needs.',
+    'pop-badge': 'Most Popular',
+    'pc1h': 'Starter Package', 'pc1d': 'Ideal for small and startup businesses', 'pc1p': '2,500 ', 'pc1u': 'EGP', 'pc1per': 'per month',
+    'pf1-1': 'Full monthly accounting', 'pf1-2': 'VAT return filing', 'pf1-3': 'Payroll up to 10 employees', 'pf1-4': 'Quarterly financial report', 'pf1-5': 'External audit', 'pf1-6': 'Specialized tax consulting',
+    'pb1': 'Get Started',
+    'pc2h': 'Advanced Package', 'pc2d': 'For medium and growing businesses', 'pc2p': '5,500 ', 'pc2u': 'EGP', 'pc2per': 'per month',
+    'pf2-1': 'All Starter features', 'pf2-2': 'Annual income tax return', 'pf2-3': 'Payroll up to 50 employees', 'pf2-4': 'Detailed monthly financial reports', 'pf2-5': 'Unlimited tax consulting', 'pf2-6': 'Certified external audit',
+    'pb2': 'Get Started',
+    'pc3h': 'Enterprise Package', 'pc3d': 'For large companies and groups', 'pc3p': 'Custom', 'pc3per': 'Determined by business size',
+    'pf3-1': 'All services, no limits', 'pf3-2': 'Dedicated accountant 24/7', 'pf3-3': 'Annual certified external audit', 'pf3-4': 'Tax Authority representation', 'pf3-5': 'Feasibility studies & valuation', 'pf3-6': '4-hour guaranteed SLA',
+    'pb3': 'Get a Quote',
+    'pricing-note': 'All prices in EGP inclusive of VAT. Discounts available for annual contracts.',
+    // Contact
+    'cp-sl': 'Contact', 'cp-title': 'We\'re Here to Help', 'cp-desc': 'Reach out now and get a free consultation with one of our experts.',
+    'ci1h': 'Address', 'ci1p': '12 El-Tahrir Street, Dokki, Giza\nCairo, Arab Republic of Egypt',
+    'ci2h': 'Phone', 'ci3h': 'Email',
+    'ci4h': 'Working Hours', 'ci4p': 'Saturday – Thursday: 9 AM – 6 PM\nFriday: Closed',
+    'form-title': 'Send Us a Message',
+    'lbl-name': 'Full Name', 'lbl-email': 'Email Address', 'lbl-phone': 'Phone Number', 'lbl-service': 'Required Service', 'lbl-msg': 'Your Message',
+    'inp-name': 'John Smith', 'inp-email': 'example@mail.com', 'inp-phone': '+20 100 000 0000', 'inp-msg': 'Write your message or inquiry here...',
+    'sopt0': 'Select Service', 'sopt1': 'General Accounting', 'sopt2': 'Tax Returns', 'sopt3': 'Company Formation', 'sopt4': 'Audit & Review', 'sopt5': 'Financial Consulting', 'sopt6': 'Other',
+    'btn-submit': 'Send Message 🚀',
+    // Footer
+    'f-logo-name': 'Al-Muhasib & Co.', 'f-logo-sub': 'Accounting & Tax Office',
+    'f-desc': 'Your trusted financial partner. Delivering professional accounting and tax services since 2004.',
+    'fc1h': 'Services',
+    'fc1-1': 'General Accounting', 'fc1-2': 'Tax & Returns', 'fc1-3': 'Company Formation', 'fc1-4': 'Audit & Review', 'fc1-5': 'Financial Consulting',
+    'fc2h': 'Quick Links',
+    'fc2-1': 'Home', 'fc2-2': 'About Us', 'fc2-3': 'Pricing', 'fc2-4': 'Contact Us',
+    'fc3h': 'Contact Info',
+    'fc3-loc': 'Dokki, Giza, Cairo', 'fc3-hrs': 'Sat – Thu: 9AM – 6PM',
+    'footer-copy': '© 2024 Al-Muhasib & Co. All rights reserved.',
+    'footer-note': 'Licensed by FRA · ICPA Member',
+    'toast': '✅ Message sent successfully! We\'ll be in touch soon.',
+  }
+};
+
+// ── APPLY TRANSLATIONS ──
+function applyLang(lang) {
+  const t = T[lang];
+  Object.keys(t).forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+      el.placeholder = t[id];
+    } else if (id === 'hero-title') {
+      el.innerHTML = t[id];
+    } else {
+      el.textContent = t[id];
+    }
+  });
+  // Update pc1p and pc2p (prices with unit)
+  const p1 = document.getElementById('pc1p');
+  const p2 = document.getElementById('pc2p');
+  if(p1) p1.innerHTML = t['pc1p'] + '<span id="pc1u">'+ t['pc1u'] +'</span>';
+  if(p2) p2.innerHTML = t['pc2p'] + '<span id="pc2u">'+ t['pc2u'] +'</span>';
+}
+
+// ── LANGUAGE TOGGLE ──
+function toggleLang() {
+  currentLang = currentLang === 'ar' ? 'en' : 'ar';
+  const html = document.documentElement;
+  const btn = document.getElementById('lang-btn');
+  if (currentLang === 'ar') {
+    html.setAttribute('lang', 'ar');
+    html.setAttribute('dir', 'rtl');
+    btn.textContent = 'EN';
+    document.body.style.fontFamily = "'Cairo', 'Inter', sans-serif";
+  } else {
+    html.setAttribute('lang', 'en');
+    html.setAttribute('dir', 'ltr');
+    btn.textContent = 'عربي';
+    document.body.style.fontFamily = "'Inter', 'Cairo', sans-serif";
+  }
+  applyLang(currentLang);
+}
+
+// ── THEME TOGGLE ──
+function toggleTheme() {
+  currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  document.getElementById('theme-btn').textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+}
+
+// ── PAGE NAVIGATION ──
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + name);
+  if (navEl) navEl.classList.add('active');
+  currentPage = name;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── MOBILE MENU ──
+function toggleMobile() {
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+function closeMobile() {
+  document.getElementById('mobile-menu').classList.remove('open');
+}
+
+// ── FORM SUBMIT ──
+function submitForm() {
+  const name = document.getElementById('inp-name').value;
+  const email = document.getElementById('inp-email').value;
+  if (!name || !email) {
+    alert(currentLang === 'ar' ? 'يرجى ملء الاسم والبريد الإلكتروني.' : 'Please fill in your name and email.');
+    return;
+  }
+  const toast = document.getElementById('toast');
+  toast.textContent = T[currentLang]['toast'];
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4000);
+  document.getElementById('inp-name').value = '';
+  document.getElementById('inp-email').value = '';
+  document.getElementById('inp-phone').value = '';
+  document.getElementById('inp-msg').value = '';
+}
+
+// ── NAV SCROLL EFFECT ──
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 20) {
+    nav.style.boxShadow = '0 4px 24px rgba(0,0,0,0.08)';
+  } else {
+    nav.style.boxShadow = 'none';
+  }
+});
+
+// Close mobile menu on outside click
+document.addEventListener('click', (e) => {
+  const menu = document.getElementById('mobile-menu');
+  const ham = document.getElementById('hamburger');
+  if (menu.classList.contains('open') && !menu.contains(e.target) && !ham.contains(e.target)) {
+    closeMobile();
+  }
+});
+</script>
+</body>
+</html>
